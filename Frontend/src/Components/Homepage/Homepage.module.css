@@ -1,0 +1,604 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  background-image: url("../../assets/homepage-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("../../assets/noise-bg.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.container {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 2.4vw, 40px);
+  padding: clamp(12px, 3vw, 40px) clamp(8px, 2vw, 24px) clamp(18px, 3vw, 36px);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.nameBox,
+.instructionsBoard {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.nameBox {
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+.nameBoxImg {
+  width: clamp(320px, 50vw, 760px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nicknameContainer {
+  position: absolute;
+  bottom: 21%;
+  width: 100%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 3vw, 50px);
+}
+
+.nicknameContainer label {
+  margin-bottom: clamp(-20px, -1.4vw, -6px);
+  color: #85513a;
+  font-size: clamp(0.95rem, 2.4vw, 2.5rem);
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nicknameInput {
+  width: clamp(210px, 39vw, 590px);
+  height: clamp(38px, 8vw, 90px);
+  padding: clamp(7px, 1.3vw, 14px) clamp(9px, 1.5vw, 14px);
+  border: none !important;
+  outline: none !important;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #85513a;
+  font-size: clamp(0.85rem, 1.8vw, 1.688rem);
+  font-weight: 700;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.nicknameInput:focus {
+  border-color: #b5793e;
+  box-shadow: 0 0 0 4px rgba(197, 135, 61, 0.16);
+}
+
+.enterBtn {
+  background: none;
+  border: none;
+  outline: none;
+  color: #f7f1e4;
+  font-size: clamp(0.9rem, 2vw, 2.188rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.5px, 0.18vw, 2px);
+  cursor: pointer;
+}
+
+.enterBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.qrBox {
+  padding: clamp(8px, 1.3vw, 18px);
+  border-radius: clamp(10px, 1.4vw, 18px);
+  border: 1px solid rgba(140, 94, 45, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.qrBox canvas,
+.qrBox svg,
+.qrBox img {
+  width: clamp(80px, 12vw, 170px) !important;
+  height: clamp(80px, 12vw, 170px) !important;
+}
+
+.instructionsMiniLabel {
+  display: none !important;
+}
+
+.instructionsBoard {
+  width: clamp(250px, 25vw, 420px);
+  min-width: 0;
+  padding: clamp(9px, 1.1vw, 14px);
+  box-sizing: border-box;
+  isolation: isolate;
+  border: 3px solid #4c2111;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, #4a2414 0 3px, transparent 3px calc(100% - 3px), #4a2414 calc(100% - 3px)),
+    linear-gradient(180deg, #4a2414 0 3px, transparent 3px calc(100% - 3px), #4a2414 calc(100% - 3px)),
+    linear-gradient(145deg, #a95a32 0%, #c98555 16%, #7a3a20 42%, #4b2112 55%, #b76a3e 78%, #703218 100%);
+  box-shadow:
+    0 18px 30px rgba(46, 22, 12, 0.32),
+    8px 10px 0 rgba(55, 28, 15, 0.18),
+    inset 0 0 0 5px #8a4426,
+    inset 0 0 0 9px #4b2112,
+    inset 0 0 0 13px #bd7246,
+    inset 0 0 0 16px #5f2a17;
+}
+
+.instructionsBoard::before,
+.instructionsBoard::after {
+  content: "";
+  position: absolute;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.instructionsBoard::before {
+  inset: clamp(12px, 1.3vw, 18px);
+  border: 3px solid #3d1a0d;
+  box-shadow:
+    0 0 0 4px #955031,
+    0 0 0 7px #4e2312,
+    inset 0 0 16px rgba(40, 18, 10, 0.42);
+}
+
+.instructionsBoard::after {
+  inset: clamp(18px, 1.9vw, 26px);
+  border: 1px solid rgba(190, 112, 70, 0.68);
+  box-shadow:
+    inset 0 0 20px rgba(35, 16, 9, 0.32),
+    inset 0 0 0 1px rgba(255, 213, 174, 0.14);
+}
+
+.instructionsInner {
+  position: relative;
+  z-index: 2;
+  min-height: clamp(285px, 38vh, 420px);
+  padding: clamp(22px, 2.3vw, 40px) clamp(16px, 2.1vw, 38px) clamp(18px, 2vw, 34px);
+  box-sizing: border-box;
+  border-radius: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 26%, rgba(255, 238, 218, 0.12), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 13px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 13px),
+    linear-gradient(180deg, #765b52 0%, #684d45 48%, #52372f 100%);
+  box-shadow:
+    inset 0 18px 28px rgba(35, 16, 9, 0.24),
+    inset 0 -20px 28px rgba(35, 16, 9, 0.3),
+    inset 12px 0 22px rgba(35, 16, 9, 0.2),
+    inset -12px 0 22px rgba(35, 16, 9, 0.2);
+}
+
+.instructionsInner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 225, 194, 0.075), transparent 28%),
+    radial-gradient(circle at 75% 62%, rgba(255, 225, 194, 0.06), transparent 32%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.instructionsHeader {
+  position: relative;
+  margin-bottom: clamp(12px, 2.2vw, 28px);
+  padding-bottom: clamp(10px, 1.4vw, 16px);
+  text-align: center;
+}
+
+.instructionsHeader::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 226, 190, 0.34), transparent);
+}
+
+.instructionsTitle {
+  margin: 0;
+  color: #f4c260;
+  font-size: clamp(19px, 2.05vw, 38px);
+  line-height: 1.05;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow:
+    0 3px 0 rgba(116, 58, 25, 0.85),
+    0 8px 14px rgba(42, 18, 8, 0.26);
+}
+
+.instructionsList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.instructionItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(34px, 3.7vw, 52px) minmax(0, 1fr);
+  gap: clamp(8px, 1.2vw, 16px);
+  align-items: center;
+  padding: clamp(8px, 1.45vw, 21px) 0;
+}
+
+.instructionItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: clamp(43px, 4.8vw, 68px);
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 233, 205, 0.16), transparent);
+}
+
+.stepBadge {
+  width: clamp(30px, 3.2vw, 44px);
+  height: clamp(30px, 3.2vw, 44px);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf0;
+  font-size: clamp(15px, 1.6vw, 22px);
+  font-weight: 950;
+  line-height: 1;
+  box-shadow:
+    0 5px 0 rgba(42, 15, 5, 0.42),
+    0 10px 16px rgba(15, 6, 3, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -6px 10px rgba(45, 16, 4, 0.18);
+}
+
+.stepText {
+  margin: 0;
+  color: rgba(255, 251, 246, 0.96);
+  font-size: clamp(10.5px, 1vw, 18px);
+  line-height: 1.45;
+  font-weight: 650;
+  text-shadow: 0 2px 3px rgba(35, 16, 9, 0.24);
+}
+
+.stepText strong {
+  color: #fff0b8;
+  font-weight: 950;
+}
+
+.orange {
+  background: radial-gradient(circle at 32% 26%, #ffe184 0%, #e9ae35 58%, #b97616 100%);
+}
+
+.green {
+  background: radial-gradient(circle at 32% 26%, #caed8d 0%, #72b64d 58%, #47752b 100%);
+}
+
+.red {
+  background: radial-gradient(circle at 32% 26%, #ffad7c 0%, #e66b3d 58%, #a9341e 100%);
+}
+
+.instructionsBoard[dir="rtl"],
+.arabicInstructionsBoard {
+  direction: rtl;
+}
+
+.instructionsBoard[dir="rtl"] .instructionsTitle,
+.arabicInstructionsBoard .instructionsTitle {
+  direction: rtl;
+  text-align: center;
+}
+
+.instructionsBoard[dir="rtl"] .instructionsList,
+.arabicInstructionsBoard .instructionsList {
+  direction: rtl;
+}
+
+.instructionsBoard[dir="rtl"] .instructionItem,
+.arabicInstructionsBoard .instructionItem {
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 16px);
+  grid-template-columns: none;
+}
+
+.instructionsBoard[dir="rtl"] .stepBadge,
+.arabicInstructionsBoard .stepBadge {
+  flex: 0 0 clamp(30px, 3.2vw, 44px);
+  margin-inline: 0;
+}
+
+.instructionsBoard[dir="rtl"] .stepText,
+.arabicInstructionsBoard .stepText {
+  flex: 1 1 auto;
+  min-width: 0;
+  direction: rtl;
+  text-align: right;
+}
+
+.instructionsBoard[dir="rtl"] .instructionItem:not(:last-child)::after,
+.arabicInstructionsBoard .instructionItem:not(:last-child)::after {
+  left: 0;
+  right: clamp(43px, 4.8vw, 68px);
+  background: linear-gradient(270deg, rgba(255, 233, 205, 0.16), transparent);
+}
+
+@media (min-width: 1440px) {
+  .nameBoxImg {
+    width: min(48vw, 820px);
+  }
+
+  .nicknameInput {
+    width: min(36vw, 620px);
+  }
+
+  .instructionsBoard {
+    width: min(26vw, 455px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .container {
+    gap: clamp(10px, 2vw, 28px);
+    padding: clamp(14px, 2.4vw, 30px) clamp(8px, 1.8vw, 20px) 28px;
+  }
+
+  .nameBoxImg {
+    width: clamp(360px, 58vw, 700px);
+  }
+
+  .nicknameInput {
+    width: clamp(240px, 45vw, 500px);
+  }
+
+  .instructionsBoard {
+    width: clamp(260px, 34vw, 410px);
+  }
+
+  .instructionsInner {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    gap: 10px;
+    padding: 16px 8px 24px;
+  }
+
+  .nameBoxImg {
+    width: 56vw;
+    min-width: 0;
+  }
+
+  .nicknameContainer {
+    bottom: 20%;
+    gap: 12px;
+  }
+
+  .nicknameInput {
+    width: 42vw;
+    height: clamp(36px, 6vw, 58px);
+  }
+
+  .instructionsBoard {
+    width: 38vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    gap: 6px;
+    padding: 12px 5px 18px;
+  }
+
+  .nameBoxImg {
+    width: 57vw;
+  }
+
+  .nicknameContainer {
+    bottom: 20%;
+    gap: 7px;
+  }
+
+  .nicknameContainer label {
+    margin-bottom: -5px;
+    font-size: clamp(0.62rem, 3.1vw, 1rem);
+    letter-spacing: 0.3px;
+  }
+
+  .nicknameInput {
+    width: 42vw;
+    height: 30px;
+    padding: 5px 7px;
+    border-radius: 9px;
+    font-size: 0.72rem;
+  }
+
+  .enterBtn {
+    font-size: clamp(0.65rem, 3vw, 1rem);
+    letter-spacing: 0.3px;
+  }
+
+  .qrBox canvas,
+  .qrBox svg,
+  .qrBox img {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  .instructionsBoard {
+    width: 39vw;
+    padding: 7px;
+  }
+
+  .instructionsBoard::before {
+    inset: 9px;
+    border-width: 2px;
+  }
+
+  .instructionsBoard::after {
+    inset: 14px;
+    border-width: 1px;
+  }
+
+  .instructionsInner {
+    min-height: auto;
+    padding: 18px 10px 12px;
+  }
+
+  .instructionsHeader {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .instructionsTitle {
+    font-size: clamp(13px, 4vw, 22px);
+    letter-spacing: 0.04em;
+  }
+
+  .instructionItem {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 6px;
+    padding: 6px 0;
+  }
+
+  .instructionItem:not(:last-child)::after {
+    left: 30px;
+  }
+
+  .stepBadge {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .stepText {
+    font-size: clamp(7.5px, 2.4vw, 11px);
+    line-height: 1.28;
+  }
+
+  .instructionsBoard[dir="rtl"] .instructionItem,
+  .arabicInstructionsBoard .instructionItem {
+    gap: 6px;
+  }
+
+  .instructionsBoard[dir="rtl"] .stepBadge,
+  .arabicInstructionsBoard .stepBadge {
+    flex-basis: 22px;
+  }
+
+  .instructionsBoard[dir="rtl"] .instructionItem:not(:last-child)::after,
+  .arabicInstructionsBoard .instructionItem:not(:last-child)::after {
+    right: 30px;
+    left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    gap: 4px;
+    padding: 10px 4px 16px;
+  }
+
+  .nameBoxImg {
+    width: 56vw;
+  }
+
+  .nicknameInput {
+    width: 41vw;
+    height: 27px;
+    font-size: 0.65rem;
+  }
+
+  .instructionsBoard {
+    width: 40vw;
+    padding: 6px;
+  }
+
+  .instructionsInner {
+    padding: 16px 8px 10px;
+  }
+
+  .instructionsTitle {
+    font-size: clamp(12px, 3.8vw, 17px);
+  }
+
+  .instructionItem {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 5px;
+    padding: 5px 0;
+  }
+
+  .instructionItem:not(:last-child)::after {
+    left: 25px;
+  }
+
+  .stepBadge {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+
+  .stepText {
+    font-size: 7px;
+    line-height: 1.22;
+  }
+}

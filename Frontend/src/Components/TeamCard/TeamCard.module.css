@@ -1,0 +1,309 @@
+.card {
+  width: clamp(190px, 16vw, 250px);
+  min-height: clamp(250px, 22vw, 290px);
+  border-radius: clamp(20px, 2vw, 28px);
+  position: relative;
+  overflow: visible;
+  box-sizing: border-box;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.blue {
+  background:
+    linear-gradient(180deg, rgba(95, 160, 255, 0.18), rgba(28, 54, 115, 0.1)),
+    linear-gradient(180deg, #10284d 0%, #0b1830 100%);
+  border: 1px solid rgba(117, 173, 255, 0.2);
+}
+
+.green {
+  background:
+    linear-gradient(180deg, rgba(72, 180, 130, 0.18), rgba(23, 85, 60, 0.1)),
+    linear-gradient(180deg, #0f3328 0%, #0a1f18 100%);
+  border: 1px solid rgba(111, 213, 164, 0.18);
+}
+
+.innerFrame {
+  min-height: 100%;
+  border-radius: clamp(16px, 1.7vw, 22px);
+  padding: clamp(12px, 1.1vw, 16px) clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.header {
+  width: 100%;
+  position: relative;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.headerGlow {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(32px);
+  opacity: 0.35;
+}
+
+.blue .headerGlow {
+  background: #56a4ff;
+}
+
+.green .headerGlow {
+  background: #42d18e;
+}
+
+.title {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  color: #eef6ff;
+  font-size: clamp(19px, 1.7vw, 27px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  position: relative;
+  z-index: 1;
+  color: #adc4df;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 500;
+  text-align: center;
+}
+
+.imageSection {
+  width: 100%;
+  height: clamp(80px, 7vw, 100px);
+  border-radius: clamp(16px, 1.7vw, 22px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: clamp(12px, 1.3vw, 18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.blue .imageSection {
+  background: linear-gradient(180deg, #173d72 0%, #0d2445 100%);
+  border: 1px solid rgba(116, 174, 255, 0.16);
+}
+
+.green .imageSection {
+  background: linear-gradient(180deg, #12523b 0%, #0d3527 100%);
+  border: 1px solid rgba(115, 209, 159, 0.14);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 42%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.18) 100%);
+  pointer-events: none;
+}
+
+.characterImage {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.bottomSection {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.8vw, 10px);
+}
+
+.scoreWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scoreLabel {
+  color: #a9bfd7;
+  font-size: clamp(10px, 0.85vw, 13px);
+  font-weight: 700;
+  letter-spacing: clamp(0.8px, 0.1vw, 1.4px);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.scoreBox {
+  width: clamp(36px, 3.3vw, 45px);
+  height: clamp(36px, 3.3vw, 45px);
+  border-radius: clamp(12px, 1.2vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 800;
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.blue .scoreBox {
+  background: linear-gradient(180deg, #2f77ea 0%, #1d4ea5 100%);
+}
+
+.green .scoreBox {
+  background: linear-gradient(180deg, #2ca86b 0%, #1d774c 100%);
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  gap: clamp(7px, 0.8vw, 10px);
+  align-items: center;
+}
+
+.roleButton {
+  flex: 1;
+  min-width: 0;
+  height: clamp(32px, 2.8vw, 38px);
+  border: none;
+  border-radius: clamp(12px, 1.2vw, 16px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fefefe;
+  transition:
+    transform 0.16s ease,
+    opacity 0.16s ease;
+  font-size: clamp(10px, 0.85vw, 13px);
+  font-weight: 600;
+  text-align: center;
+  padding: 0 clamp(5px, 0.6vw, 8px);
+  white-space: nowrap;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #c07a36, #8e5320);
+  box-shadow: 0 10px 18px rgba(126, 78, 32, 0.26);
+}
+
+.secondaryButton {
+  background: rgba(239, 219, 219, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.roleButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.roleButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.roleButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.membersSection {
+  width: 100%;
+  margin-top: 6px;
+  padding: clamp(7px, 0.8vw, 10px);
+  border-radius: clamp(12px, 1.2vw, 16px);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+
+.membersTitle {
+  margin: 0 0 clamp(6px, 0.6vw, 8px);
+  color: #dbe9f7;
+  font-size: clamp(10px, 0.75vw, 11px);
+  font-weight: 700;
+  letter-spacing: clamp(0.8px, 0.08vw, 1.1px);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.membersList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.5vw, 6px);
+}
+
+.memberChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 0.7vw, 8px);
+  padding: clamp(5px, 0.55vw, 7px) clamp(7px, 0.75vw, 10px);
+  border-radius: clamp(9px, 0.9vw, 12px);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.memberName {
+  color: #f4f8ff;
+  font-size: clamp(10px, 0.8vw, 12px);
+  font-weight: 600;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.memberRole {
+  flex-shrink: 0;
+  color: #c8d8ea;
+  font-size: clamp(8px, 0.65vw, 10px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.me {
+  border: 2px solid gold;
+  background: rgba(255, 215, 0, 0.15);
+  font-weight: bold;
+}
+
+@media (max-width: 1280px) {
+  .card {
+    width: clamp(190px, 17vw, 240px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .card {
+    width: clamp(220px, 34vw, 270px);
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: clamp(220px, 72vw, 300px);
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    width: clamp(180px, 88vw, 280px);
+  }
+}
